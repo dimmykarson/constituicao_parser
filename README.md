@@ -1,10 +1,10 @@
 # Parser da Constituição Federal 1988 🇧🇷
 
-Extrai toda a hierarquia da Constituição Federal de 1988 – **Títulos → Capítulos → Seções → Subseções → Artigos → Caput / Parágrafos / Incisos / Alíneas / Itens** – gerando um **JSON** pronto para análise ou ingestão em bases de dados.
+Extrai toda a hierarquia da Constituição Federal de 1988 – **Títulos → Capítulos → Seções → Subseções → Artigos → Caput / Parágrafos / Incisos / Alíneas / Itens** – gerando um **JSON** pronto para análise ou ingestão em bases de dados.
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Funcionalidades
 
 | Camada                        | Capturado | Campo `codigo`               |
 | ----------------------------- | --------- | ---------------------------- |
@@ -19,53 +19,58 @@ Extrai toda a hierarquia da Constituição Federal de 1988 – **Títulos → Ca
 | Alínea                        | ✔️        | `letra` (str)                |
 | Item                          | ✔️        | `numero` (int)               |
 
-> A saída é uma **lista** de dicionários aninhados com rubricas e texto integral preservados.
+> A saída é uma **lista** de dicionários aninhados com rubricas e o texto integral preservados.
 
 ---
 
-## 📂 Estrutura do projeto
+## 📂 Estrutura do projeto
 
 ```text
 .
 ├── app/
-│   ├── __init__.py               # Marca o pacote
-│   ├── parser.py                 # Regex + funções de parsing
+│   ├── __init__.py              # Marca o pacote
+│   ├── parser.py                # Regex + funções de parsing
 │   ├── cf2json.py               # CLI principal
-├── resultado/                    # (Opc.) JSONs gerados
+│   └── __pycache__/             # (gerado automaticamente)
 ├── dataset/
-│       └── cnf_compilada_ago_2025.txt  # Texto integral da CF‑88
-└── README.md
+│   └── cnf_compilada_ago_2025.txt   # Texto integral da CF‑88
+├── resultado/                  # (Opc.) JSONs gerados pelo usuário
+├── tests/
+│   └── test_parser.py          # Testes unitários (pytest)
+├── requirements.txt            # Dependências opcionais
+├── LICENSE                     # Licença MIT
+└── README.md                   # Este arquivo
 ```
 
 ---
 
-## 🛠️ Requisitos
+## 🛠️ Requisitos
 
 * Python **3.10+**
-* Nenhuma dependência externa (só `re`, `pathlib`, `json`).
-* (Opcional) [`rich`](https://github.com/Textualize/rich) para imprimir JSON colorido.
+* Nenhuma dependência externa (apenas `re`, `pathlib`, `json`).
+* (Opcional) [`rich`](https://github.com/Textualize/rich) para JSON colorido.
 
 Instalação opcional:
 
 ```bash
-pip install rich
+pip install -r requirements.txt   # instala rich + pytest, se desejar
 ```
 
 ---
 
-## 🚀 Como usar
+## 🚀 Como usar
 
 ### 1. Criar e ativar sua *venv* (opcional)
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate 
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Gerar o JSON 
+### 2. Gerar o JSON
 
-#### A) Executando da raiz do projeto (recomendado)
+#### Executando da raiz do projeto (recomendado)
 
 ```bash
 python -m app.cf2json \
@@ -79,27 +84,24 @@ Ao concluir você verá:
 ✅ Estrutura salva em resultado/estrutura_cf.json
 ```
 
-Use o `less` ou `jq` para explorar:
+Para explorar o resultado:
 
 ```bash
 jq '.' resultado/estrutura_cf.json | less -R   # se tiver jq
-python -m json.tool resultado/estrutura_cf.json | less   # stdlib
+python3 -m json.tool resultado/estrutura_cf.json | less
 ```
 
 ---
 
-## 🧪 Testes
-
-Os testes unitários usam **pytest**.
+## 🧪 Testes
 
 ```bash
-pip install pytest
-python3 -m pytest
+python3 -m pytest -q    # roda todos os testes em ./tests
 ```
 
 ---
 
-## 📈 Roadmap
+## 📈 Roadmap
 
 * [ ] CLI com filtros (ex.: `--artigo 5`)
 * [ ] Exportação para CSV/Parquet
@@ -108,23 +110,24 @@ python3 -m pytest
 
 ---
 
-## 🤝 Contribuindo
+## 🤝 Contribuindo
 
-1. Fork 🍴
-2. Crie sua branch: `git checkout -b feature/main`
+1. **Fork** 🍴
+2. Crie uma branch: `git checkout -b feature/minha-feature`
 3. Commit: `git commit -m 'feat: minha feature'`
 4. Push: `git push origin feature/minha-feature`
 5. Abra um Pull Request 🚀
 
 ---
 
-## 📜 Licença
+## 📜 Licença
 
 Distribuído sob a licença **MIT**. Veja `LICENSE` para mais detalhes.
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Autor
 
-**Dimmy Magalhães**  ·  [github.com/dimmymag](https://github.com/dimmykarson)
+**Dimmy Magalhães** · [github.com/dimmykarson](https://github.com/dimmykarson)
+
 Analista de Sistemas — TJ‑PI
